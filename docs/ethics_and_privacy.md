@@ -1,0 +1,18 @@
+# Privacy, safety and proposed human-participant protocol
+
+This is an unapproved protocol concept, not an ethics application, medical device or clinical study. No participant data have been acquired. All alerts are placeholders, with no outbound calls or notifications. The protocol must be reviewed by the institution, care partners, data protection officer, and relevant ethics body before recruitment; applicable regulations and consent processes need independent review.
+
+## Research design
+- Objectives: usability of standard vs short German/English questions; comprehension, perceived autonomy, trust, response burden, false-alert tolerance. Assess differences in communication support needs without inferring diagnoses.
+- Start with non-vulnerable adult volunteers in a supervised lab using text/simulated events. No induced falls or unsafe movements. Only progress to care-sector participants after appropriate approval, accessibility checks and risk assessment.
+- Future design: counterbalanced within-participant comparison of question styles and simulated response scenarios, with a priori primary endpoint, sample-size/power justification and pre-registered analysis. Include participants with differing communication preferences, not forced medical disclosures. Collect completion, response time, comprehension, usability and qualitative feedback; report uncertainty, missingness and subgroup limitations.
+- Recruitment: accessible information, voluntary informed consent, no coercion; assess consent/capacity with qualified study team and legal/ethical procedures; allow withdrawal without impact on care. Participants can skip tasks; support persons if desired.
+- Safeguards: no real emergency decisions or clinical recommendations; actual assistance follows existing approved procedures, independent of prototype. Researchers stop simulation on distress. No unsupervised testing.
+- Data: minimise collected fields, pseudonymise, separate identity keys, authorised role access and encryption in future study; retention/deletion policy approved in advance. No raw audio by default; separate consent for optional recording, no reuse without authorisation. No cloud model calls. Report aggregate data with small-cell suppression as appropriate.
+- Qualitative outcomes: thematic analysis with multiple reviewers if feasible; user involvement in design. Independent safety review before considering any field trial.
+
+## Prototype threat and privacy model
+- In-memory synthetic arrays, no capture APIs and no actual transcript logging by application code. Streamlit session values exist in memory; avoid real personal input. Default pipeline only processes synthetic signals; optional ASR reads an authorised local file (not erased automatically).
+- Acoustic event detector retains RMS envelopes rather than raw waveform. Features can still expose timing or other attributes; there is no adversarial privacy, differential privacy or anonymity proof. Audio is synthetic noise, not real speech. Speech adapter separately handles intelligible speech; not combined with event detector or transmitted to Ollama.
+- Optional localhost LLM receives only fixed approved wording and does not control decisions; prompt injection in reply cannot trigger tool calls. No redirects/proxy and response validation. This is not a hardened sandbox; an installed local model service or TTS engine may have its own logging/network behaviour. Configure and verify offline operation before use.
+- No authentication, encryption, monitoring, production retention enforcement, actual escalation, care workflow integration or safety certification. Do not expose app externally.

@@ -1,0 +1,55 @@
+scenario         model    f1  sensitivity  false_positive_rate
+held_out     peak_rule 0.721        0.836                0.165
+held_out        imu_rf 0.988        0.975                0.000
+held_out      audio_rf 0.209        0.139                0.067
+held_out      radar_rf 0.813        0.926                0.120
+held_out      early_rf 0.996        0.992                0.000
+held_out  temporal_mlp 0.983        0.967                0.000
+held_out      late_all 1.000        1.000                0.000
+held_out late_no_audio 0.992        0.984                0.000
+held_out   late_no_imu 0.930        0.984                0.045
+held_out late_no_radar 0.992        0.984                0.000
+ shifted     peak_rule 0.701        0.788                0.184
+ shifted        imu_rf 0.822        0.993                0.169
+ shifted      audio_rf 0.000        0.000                0.000
+ shifted      radar_rf 0.755        0.891                0.187
+ shifted      early_rf 0.830        1.000                0.163
+ shifted  temporal_mlp 0.585        0.416                0.003
+ shifted      late_all 0.849        0.985                0.134
+ shifted late_no_audio 0.839        0.985                0.146
+ shifted   late_no_imu 0.801        0.883                0.128
+ shifted late_no_radar 0.823        1.000                0.172
+scenario               policy   n  emergency_count  alerts  tp  fp  fn  tn  emergency_alert_recall  nonemergency_alert_rate  unresolved_review
+held_out          sensor_only 480              103     122  90  32  13 345                   0.874                    0.085                358
+held_out sensor_plus_dialogue 480              103     166  99  67   4 310                   0.961                    0.178                314
+ shifted          sensor_only 480              119     181 108  73  11 288                   0.908                    0.202                299
+ shifted sensor_plus_dialogue 480              119     221 117 104   2 257                   0.983                    0.288                259
+{
+  "synthetic_only": true,
+  "train_events": 1080,
+  "calibration_events": 432,
+  "held_out_events": 480,
+  "shifted_events": 480,
+  "subjects": [
+    45,
+    18,
+    20,
+    20
+  ],
+  "seed_streams": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "peak_rule_threshold": 2.039469152416627,
+  "decision_threshold": 0.5,
+  "training_seconds": 4.929338596000036,
+  "inference_median_ms": 43.56658700001503,
+  "inference_p95_ms": 58.93670265001845,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "note": "Window-level synthetic event results, no clinical interpretation, no continuous-hours rate."
+}

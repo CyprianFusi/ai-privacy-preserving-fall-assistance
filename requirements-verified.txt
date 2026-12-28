@@ -1,0 +1,8 @@
+# Direct package versions used in Linux CPU verification; not a full transitive lock.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+pandas==2.2.3
+matplotlib==3.10.8
+streamlit==1.69.0
+pytest==9.2.0

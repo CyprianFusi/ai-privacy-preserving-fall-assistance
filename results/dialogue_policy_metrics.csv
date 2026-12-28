@@ -1,0 +1,5 @@
+scenario,policy,n,emergency_count,alerts,tp,fp,fn,tn,emergency_alert_recall,nonemergency_alert_rate,unresolved_review
+held_out,sensor_only,480,103,122,90,32,13,345,0.8737864077669902,0.08488063660477453,358
+held_out,sensor_plus_dialogue,480,103,166,99,67,4,310,0.9611650485436893,0.17771883289124668,314
+shifted,sensor_only,480,119,181,108,73,11,288,0.907563025210084,0.20221606648199447,299
+shifted,sensor_plus_dialogue,480,119,221,117,104,2,257,0.9831932773109243,0.2880886426592798,259
